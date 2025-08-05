@@ -1,4 +1,3 @@
-import React from 'react';
 import { VapiWidget } from '@vapi-ai/client-sdk-react';
 
 interface AssistantType {
