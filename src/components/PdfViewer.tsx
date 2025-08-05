@@ -26,7 +26,7 @@ const PdfViewer = ({ file }: PdfViewerProps) => {
           >
             −
           </button>
-          <div className="px-2 py-2 bg-gray-50 w-[50px] !rounded-none flex items-center justify-center !border-l !border-r">
+          <div className="px-2 py-2 bg-gray-50 w-[50px] !rounded-none flex items-center justify-center !border-l !border-r border-gray-300">
             <p className="text-center text-sm font-medium text-gray-700">
               {Math.round(scale * 100)}%
             </p>
@@ -48,6 +48,7 @@ const PdfViewer = ({ file }: PdfViewerProps) => {
             key={`page_${index + 1}`}
             pageNumber={index + 1}
             scale={scale}
+            renderTextLayer={false}
             className="flex justify-center w-full"
           />
         ))}
