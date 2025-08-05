@@ -1,10 +1,10 @@
-import { Document, Page, pdfjs } from "react-pdf";
-import { useState } from "react";
-import "react-pdf/dist/Page/AnnotationLayer.css";
-import "react-pdf/dist/Page/TextLayer.css";
+import { Document, Page, pdfjs } from 'react-pdf';
+import { useState } from 'react';
+import 'react-pdf/dist/Page/AnnotationLayer.css';
+import 'react-pdf/dist/Page/TextLayer.css';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
+  'pdfjs-dist/build/pdf.worker.min.mjs',
   import.meta.url
 ).toString();
 
@@ -26,7 +26,7 @@ const PdfViewer = ({ file }: PdfViewerProps) => {
           >
             −
           </button>
-          <div className="px-2 py-2 bg-gray-50 w-[50px] !rounded-none flex items-center justify-center !border-l !border-r">
+          <div className="px-2 py-2 bg-gray-50 w-[50px] !rounded-none flex items-center justify-center !border-l !border-r border-gray-300">
             <p className="text-center text-sm font-medium text-gray-700">
               {Math.round(scale * 100)}%
             </p>
@@ -43,11 +43,12 @@ const PdfViewer = ({ file }: PdfViewerProps) => {
         file={file}
         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
       >
-        {Array.from(new Array(numPages), (el, index) => (
+        {Array.from(new Array(numPages), (_, index) => (
           <Page
             key={`page_${index + 1}`}
             pageNumber={index + 1}
             scale={scale}
+            renderTextLayer={false}
             className="flex justify-center w-full"
           />
         ))}
