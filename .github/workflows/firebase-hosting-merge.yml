@@ -13,10 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm ci && npm run build
         env:
-          ASSISTANT_PUBLIC_KEY: ${{ secrets.ASSISTANT_PUBLIC_KEY }}
-          ENGLISH_ASSISTANT_ID: ${{ secrets.ENGLISH_ASSISTANT_ID }}
-          ROMANIAN_ASSISTANT_ID: ${{ secrets.ROMANIAN_ASSISTANT_ID }}
-          RUSSIAN_ASSISTANT_ID: ${{ secrets.RUSSIAN_ASSISTANT_ID }}
+          VITE_ASSISTANT_PUBLIC_KEY: ${{ secrets.VITE_ASSISTANT_PUBLIC_KEY }}
+          VITE_ENGLISH_ASSISTANT_ID: ${{ secrets.VITE_ENGLISH_ASSISTANT_ID }}
+          VITE_ROMANIAN_ASSISTANT_ID: ${{ secrets.VITE_ROMANIAN_ASSISTANT_ID }}
+          VITE_RUSSIAN_ASSISTANT_ID: ${{ secrets.VITE_RUSSIAN_ASSISTANT_ID }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
