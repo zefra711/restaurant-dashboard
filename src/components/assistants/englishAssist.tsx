@@ -8,7 +8,7 @@ interface AssistantType {
 const EnglishAssist = ({ assistantType }: AssistantType) => {
   const publicApiKey = import.meta.env.VITE_ASSISTANT_PUBLIC_KEY;
   const assistantId = import.meta.env.VITE_ENGLISH_ASSISTANT_ID;
-  console.log('publicApiKey', publicApiKey);
+  // console.log('publicApiKey', publicApiKey);
 
   return assistantType === 'chat' ? (
     <ChatAssistantComponent
