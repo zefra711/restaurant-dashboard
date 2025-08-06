@@ -27,9 +27,6 @@ const SERVICE_OPTIONS: ServiceOption[] = [
   { value: 'voice', label: 'Voice' },
 ];
 
-export const VAPI_SCRIPT_URL =
-  'https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js';
-
 const Assistant = () => {
   const [language, setLanguage] = useState<Language>('en');
   const [serviceType, setServiceType] = useState<ServiceType>('voice');
@@ -105,8 +102,10 @@ const Assistant = () => {
       {language === 'en' ? (
         <EnglishAssist assistantType={serviceType} />
       ) : language == 'ro' ? (
+        // <EnglishAssist assistantType={serviceType} />
         <RussianAssist assistantType={serviceType} />
       ) : (
+        // <EnglishAssist assistantType={serviceType} />
         <RomanianAssist assistantType={serviceType} />
       )}
     </div>
