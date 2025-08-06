@@ -25,9 +25,6 @@ const VoiceAssistantComponent = ({
   const conversationRef = useRef<HTMLDivElement>(null);
 
   const fuzzCompare = (str1: string, str2: string): number => {
-    console.log('\nstr1:', str1);
-    console.log('str2:', str2);
-    console.log('partial', fuzzball.partial_ratio(str1, str2));
     return fuzzball.partial_ratio(str1, str2);
   };
 
@@ -169,7 +166,7 @@ const VoiceAssistantComponent = ({
     if (conversationRef.current) {
       conversationRef.current.scrollTop = conversationRef.current.scrollHeight;
     }
-  }, [transcript, lastUserWord, lastAssistantWord]);
+  }, [transcript, lastUserWord, lastAssistantWord, tempString]);
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
