@@ -11,8 +11,8 @@ const ChatAssistantComponent = ({
 }: AssistantType) => {
   return (
     <VapiWidget
-      assistantId={publicAPIKey}
-      publicKey={assistantId}
+      assistantId={assistantId}
+      publicKey={publicAPIKey}
       mode="chat"
       position="bottom-right"
       theme="light"
